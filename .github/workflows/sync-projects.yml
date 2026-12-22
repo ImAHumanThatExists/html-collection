@@ -1,0 +1,53 @@
+name: Sync HTML Projects
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-projects.yml'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy projects from source repos
+        run: |
+          mkdir -p projects
+
+          # iphone
+          mkdir -p projects/iphone-homescreen-looking-ahhh-thing
+          curl -sL "https://raw.githubusercontent.com/ImAHumanThatExists/iphone-homescreen-looking-ahhh-thing/main/index.html" -o projects/iphone-homescreen-looking-ahhh-thing/index.html
+
+          # polbie
+          mkdir -p projects/polbie_inf_gamble
+          curl -sL "https://raw.githubusercontent.com/ImAHumanThatExists/polbie_inf_gamble/main/index.html" -o projects/polbie_inf_gamble/index.html
+
+          # steam
+          mkdir -p projects/steam-battle-cards/api
+          curl -sL "https://raw.githubusercontent.com/ImAHumanThatExists/steam-battle-cards/main/index.html" -o projects/steam-battle-cards/index.html
+          curl -sL "https://raw.githubusercontent.com/ImAHumanThatExists/steam-battle-cards/main/api/steam.js" -o projects/steam-battle-cards/api/steam.js
+
+          # infinite ping pong
+          mkdir -p projects/infinite_ping_pong
+          curl -sL "https://raw.githubusercontent.com/ImAHumanThatExists/infinite_ping_pong/main/index.html" -o projects/infinite_ping_pong/index.html
+
+          # lava
+          mkdir -p projects/lava-dome-tag
+          curl -sL "https://raw.githubusercontent.com/ImAHumanThatExists/lava-dome-tag/main/index.html" -o projects/lava-dome-tag/index.html
+
+          ls -la projects/*/
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add projects/
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Sync full HTML projects from source repos"
+            git push
+          fi
