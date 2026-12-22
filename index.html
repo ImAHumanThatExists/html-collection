@@ -60,7 +60,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .card:hover {
+    .card:hover, .card:active {
       background: var(--card-hover);
       border-color: var(--accent);
       transform: translateY(-3px);
@@ -84,12 +84,6 @@
       color: var(--mut);
       opacity: 0.7;
     }
-    .status {
-      text-align: center;
-      color: var(--mut);
-      padding: 40px 20px;
-      font-size: 1rem;
-    }
     footer {
       margin-top: 60px;
       text-align: center;
@@ -97,8 +91,6 @@
       font-size: 0.85rem;
     }
     footer a { color: var(--accent2); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    code { background: #222; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
   </style>
 </head>
 <body>
@@ -108,8 +100,41 @@
       <p class="subtitle">All my HTML projects in one place</p>
     </header>
 
-    <div id="projects" class="grid">
-      <!-- Projects show immediately -->
+    <div class="grid">
+      <a class="card" href="projects/iphone-homescreen-looking-ahhh-thing/">
+        <div class="icon">📱</div>
+        <h2>iPhone Home Screen</h2>
+        <p>Interactive iPhone homescreen designer</p>
+        <div class="meta">iphone-homescreen-looking-ahhh-thing</div>
+      </a>
+
+      <a class="card" href="projects/polbie_inf_gamble/">
+        <div class="icon">⚽</div>
+        <h2>Polbie Gacha</h2>
+        <p>Infinite gacha / gambling game</p>
+        <div class="meta">polbie_inf_gamble</div>
+      </a>
+
+      <a class="card" href="projects/steam-battle-cards/">
+        <div class="icon">🃏</div>
+        <h2>Steam Battle Cards</h2>
+        <p>Steam trading card battle game</p>
+        <div class="meta">steam-battle-cards</div>
+      </a>
+
+      <a class="card" href="projects/infinite_ping_pong/">
+        <div class="icon">🏓</div>
+        <h2>Infinite Ping Pong</h2>
+        <p>Endless ping pong</p>
+        <div class="meta">infinite_ping_pong</div>
+      </a>
+
+      <a class="card" href="projects/lava-dome-tag/">
+        <div class="icon">🌋</div>
+        <h2>Lava Dome Tag</h2>
+        <p>Lava dome tag game</p>
+        <div class="meta">lava-dome-tag</div>
+      </a>
     </div>
 
     <footer>
@@ -117,38 +142,5 @@
       <p style="margin-top:8px"><a href="https://github.com/ImAHumanThatExists/html-collection" target="_blank" rel="noopener">View on GitHub</a></p>
     </footer>
   </div>
-
-  <script>
-    // All projects are now local in this repo
-    const PROJECTS = [
-      { id: "iphone-homescreen-looking-ahhh-thing", title: "iPhone Home Screen", icon: "📱", desc: "Interactive iPhone homescreen designer" },
-      { id: "polbie_inf_gamble", title: "Polbie Gacha", icon: "⚽", desc: "Infinite gacha / gambling game" },
-      { id: "steam-battle-cards", title: "Steam Battle Cards", icon: "🃏", desc: "Steam trading card battle game" },
-      { id: "infinite_ping_pong", title: "Infinite Ping Pong", icon: "🏓", desc: "Endless ping pong" },
-      { id: "lava-dome-tag", title: "Lava Dome Tag", icon: "🌋", desc: "Lava dome tag game" }
-    ];
-
-    function escapeHtml(s) {
-      return String(s)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
-    }
-
-    function render() {
-      const el = document.getElementById("projects");
-      el.innerHTML = PROJECTS.map(p => `
-        <a class="card" href="projects/${encodeURIComponent(p.id)}/">
-          <div class="icon">${p.icon}</div>
-          <h2>${escapeHtml(p.title)}</h2>
-          <p>${escapeHtml(p.desc)}</p>
-          <div class="meta">${escapeHtml(p.id)}</div>
-        </a>
-      `).join("");
-    }
-
-    render();
-  </script>
 </body>
 </html>
