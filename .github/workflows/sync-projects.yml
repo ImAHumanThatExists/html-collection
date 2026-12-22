@@ -2,16 +2,16 @@ name: Sync HTML Projects
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/sync-projects.yml'
+
+permissions:
+  contents: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Copy projects from source repos
         run: |
@@ -38,15 +38,16 @@ jobs:
           mkdir -p projects/lava-dome-tag
           curl -sL "https://raw.githubusercontent.com/ImAHumanThatExists/lava-dome-tag/main/index.html" -o projects/lava-dome-tag/index.html
 
-          ls -la projects/*/
+          echo "Downloaded files:"
+          find projects -type f -exec ls -la {} \;
 
-      - name: Commit and push if changed
+      - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add projects/
           if git diff --staged --quiet; then
-            echo "No changes"
+            echo "No changes to commit"
           else
             git commit -m "Sync full HTML projects from source repos"
             git push
