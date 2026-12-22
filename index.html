@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Collection</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card: #1a1a22;
+      --card-hover: #24242e;
+      --tx: #f0f0f5;
+      --mut: #8b8b9a;
+      --accent: #6c5ce7;
+      --accent2: #a29bfe;
+      --border: #2a2a35;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--tx);
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+      line-height: 1.5;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--mut);
+      font-size: 1.05rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .card .icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      color: var(--mut);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+    .card .meta {
+      font-size: 0.8rem;
+      color: var(--mut);
+      opacity: 0.7;
+    }
+    .status {
+      text-align: center;
+      color: var(--mut);
+      padding: 40px 20px;
+      font-size: 1rem;
+    }
+    .status.error { color: #ff6b6b; }
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      color: var(--mut);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HTML Collection</h1>
+      <p class="subtitle">All my HTML projects in one place</p>
+    </header>
+
+    <div id="projects" class="grid">
+      <div class="status">Loading projects…</div>
+    </div>
+
+    <footer>
+      <p>Add a new project by creating a folder under <code>projects/</code> with an <code>index.html</code>. This page auto-updates.</p>
+      <p style="margin-top:8px"><a href="https://github.com/ImAHumanThatExists/html-collection" target="_blank" rel="noopener">View on GitHub</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Auto-discovers folders under /projects via the public GitHub Contents API.
+    // When you add a new folder with an index.html, it will appear here after a refresh.
+    const OWNER = "ImAHumanThatExists";
+    const REPO = "html-collection";
+    const PATH = "projects";
+
+    // Optional pretty names / icons (falls back to folder name)
+    const META = {
+      "iphone-homescreen-looking-ahhh-thing": { title: "iPhone Home Screen", icon: "📱", desc: "Interactive iPhone homescreen designer" },
+      "polbie_inf_gamble": { title: "Polbie Gacha", icon: "⚽", desc: "Infinite gacha / gambling game" },
+      "steam-battle-cards": { title: "Steam Battle Cards", icon: "🃏", desc: "Steam trading card battle game" },
+      "infinite_ping_pong": { title: "Infinite Ping Pong", icon: "🏓", desc: "Endless ping pong" },
+      "lava-dome-tag": { title: "Lava Dome Tag", icon: "🌋", desc: "Lava dome tag game" }
+    };
+
+    async function loadProjects() {
+      const el = document.getElementById("projects");
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`,
+          { headers: { Accept: "application/vnd.github.v3+json" } }
+        );
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const items = await res.json();
+        const folders = items.filter(i => i.type === "dir");
+
+        if (folders.length === 0) {
+          el.innerHTML = `<div class="status">No projects yet. Add a folder under <code>projects/</code>.</div>`;
+          return;
+        }
+
+        // Sort alphabetically by display name
+        folders.sort((a, b) => {
+          const ta = (META[a.name]?.title || a.name).toLowerCase();
+          const tb = (META[b.name]?.title || b.name).toLowerCase();
+          return ta.localeCompare(tb);
+        });
+
+        el.innerHTML = folders.map(f => {
+          const m = META[f.name] || {};
+          const title = m.title || f.name.replace(/[-_]/g, " ");
+          const icon = m.icon || "📄";
+          const desc = m.desc || "Open project";
+          return `
+            <a class="card" href="projects/${encodeURIComponent(f.name)}/">
+              <div class="icon">${icon}</div>
+              <h2>${escapeHtml(title)}</h2>
+              <p>${escapeHtml(desc)}</p>
+              <div class="meta">${escapeHtml(f.name)}</div>
+            </a>`;
+        }).join("");
+      } catch (err) {
+        console.error(err);
+        el.innerHTML = `<div class="status error">Couldn’t load project list. Check the console or try again later.</div>`;
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    loadProjects();
+  </script>
+</body>
+</html>
