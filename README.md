@@ -30,7 +30,7 @@ Enable GitHub Pages:
 
 - Settings → Pages → Source: Deploy from branch `main` / root
 
-Then open: https://imathumanthatexists.github.io/html-collection/
+Then open: [GEGE](https://imahumanthatexists.github.io/html-collection/)
 
 ## Included projects
 
