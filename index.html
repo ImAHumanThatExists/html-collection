@@ -90,7 +90,6 @@
       padding: 40px 20px;
       font-size: 1rem;
     }
-    .status.error { color: #ff6b6b; }
     footer {
       margin-top: 60px;
       text-align: center;
@@ -110,27 +109,23 @@
     </header>
 
     <div id="projects" class="grid">
-      <div class="status">Loading projects…</div>
+      <!-- Projects show immediately -->
     </div>
 
     <footer>
-      <p>Add a new project by creating a folder under <code>projects/</code> with an <code>index.html</code>. This page auto-updates from the GitHub API.</p>
+      <p>Add a new project by creating a folder under <code>projects/</code> with an <code>index.html</code>.</p>
       <p style="margin-top:8px"><a href="https://github.com/ImAHumanThatExists/html-collection" target="_blank" rel="noopener">View on GitHub</a></p>
     </footer>
   </div>
 
   <script>
-    const OWNER = "ImAHumanThatExists";
-    const REPO = "html-collection";
-    const PATH = "projects";
-
-    // Known projects. Prefer local copy when the folder exists in this repo.
-    const KNOWN = [
-      { id: "iphone-homescreen-looking-ahhh-thing", title: "iPhone Home Screen", icon: "📱", desc: "Interactive iPhone homescreen designer", external: "https://imathumanthatexists.github.io/iphone-homescreen-looking-ahhh-thing/" },
-      { id: "polbie_inf_gamble", title: "Polbie Gacha", icon: "⚽", desc: "Infinite gacha / gambling game", external: "https://imathumanthatexists.github.io/polbie_inf_gamble/" },
-      { id: "steam-battle-cards", title: "Steam Battle Cards", icon: "🃏", desc: "Steam trading card battle game", external: "https://steam-battle-cards.vercel.app" },
-      { id: "infinite_ping_pong", title: "Infinite Ping Pong", icon: "🏓", desc: "Endless ping pong", external: "https://imathumanthatexists.github.io/infinite_ping_pong/" },
-      { id: "lava-dome-tag", title: "Lava Dome Tag", icon: "🌋", desc: "Lava dome tag game", external: "https://imathumanthatexists.github.io/lava-dome-tag/" }
+    // All projects are now local in this repo
+    const PROJECTS = [
+      { id: "iphone-homescreen-looking-ahhh-thing", title: "iPhone Home Screen", icon: "📱", desc: "Interactive iPhone homescreen designer" },
+      { id: "polbie_inf_gamble", title: "Polbie Gacha", icon: "⚽", desc: "Infinite gacha / gambling game" },
+      { id: "steam-battle-cards", title: "Steam Battle Cards", icon: "🃏", desc: "Steam trading card battle game" },
+      { id: "infinite_ping_pong", title: "Infinite Ping Pong", icon: "🏓", desc: "Endless ping pong" },
+      { id: "lava-dome-tag", title: "Lava Dome Tag", icon: "🌋", desc: "Lava dome tag game" }
     ];
 
     function escapeHtml(s) {
@@ -141,57 +136,19 @@
         .replace(/"/g, """);
     }
 
-    function renderCard(p, isLocal) {
-      const href = isLocal ? `projects/${encodeURIComponent(p.id)}/` : (p.external || `projects/${encodeURIComponent(p.id)}/`);
-      return `
-        <a class="card" href="${href}" ${!isLocal && p.external ? 'target="_blank" rel="noopener"' : ''}>
-          <div class="icon">${p.icon || "📄"}</div>
-          <h2>${escapeHtml(p.title)}</h2>
-          <p>${escapeHtml(p.desc || "")}</p>
-          <div class="meta">${escapeHtml(p.id)}${isLocal ? " · local" : ""}</div>
-        </a>`;
-    }
-
-    async function loadProjects() {
+    function render() {
       const el = document.getElementById("projects");
-      let localFolders = new Set();
-
-      try {
-        const res = await fetch(
-          `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`,
-          { headers: { Accept: "application/vnd.github.v3+json" } }
-        );
-        if (res.ok) {
-          const items = await res.json();
-          items.filter(i => i.type === "dir").forEach(i => localFolders.add(i.name));
-        }
-      } catch (e) {
-        console.warn("Could not list local projects", e);
-      }
-
-      const seen = new Set();
-      const cards = [];
-
-      for (const p of KNOWN) {
-        seen.add(p.id);
-        const isLocal = localFolders.has(p.id);
-        cards.push(renderCard(p, isLocal));
-      }
-
-      for (const name of localFolders) {
-        if (seen.has(name)) continue;
-        cards.push(renderCard({
-          id: name,
-          title: name.replace(/[-_]/g, " "),
-          icon: "📄",
-          desc: "Local project"
-        }, true));
-      }
-
-      el.innerHTML = cards.join("") || `<div class="status">No projects found.</div>`;
+      el.innerHTML = PROJECTS.map(p => `
+        <a class="card" href="projects/${encodeURIComponent(p.id)}/">
+          <div class="icon">${p.icon}</div>
+          <h2>${escapeHtml(p.title)}</h2>
+          <p>${escapeHtml(p.desc)}</p>
+          <div class="meta">${escapeHtml(p.id)}</div>
+        </a>
+      `).join("");
     }
 
-    loadProjects();
+    render();
   </script>
 </body>
 </html>
