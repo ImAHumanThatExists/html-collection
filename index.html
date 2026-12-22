@@ -124,7 +124,7 @@
     const REPO = "html-collection";
     const PATH = "projects";
 
-    // Known projects (links to original GitHub Pages or local if present)
+    // Known projects. Prefer local copy when the folder exists in this repo.
     const KNOWN = [
       { id: "iphone-homescreen-looking-ahhh-thing", title: "iPhone Home Screen", icon: "📱", desc: "Interactive iPhone homescreen designer", external: "https://imathumanthatexists.github.io/iphone-homescreen-looking-ahhh-thing/" },
       { id: "polbie_inf_gamble", title: "Polbie Gacha", icon: "⚽", desc: "Infinite gacha / gambling game", external: "https://imathumanthatexists.github.io/polbie_inf_gamble/" },
@@ -169,7 +169,6 @@
         console.warn("Could not list local projects", e);
       }
 
-      // Merge: known + any extra local folders
       const seen = new Set();
       const cards = [];
 
@@ -179,7 +178,6 @@
         cards.push(renderCard(p, isLocal));
       }
 
-      // Any extra folders not in KNOWN
       for (const name of localFolders) {
         if (seen.has(name)) continue;
         cards.push(renderCard({
