@@ -1,30 +1,41 @@
 # HTML Collection
 
-All of my HTML projects in one place, with a single auto-updating index.
+All of my HTML projects in **one repo**, so the old separate HTML repos can be archived or deleted.
 
 ## How it works
 
 - Each project lives in its own folder under `projects/`
-- The root `index.html` uses the public GitHub API to list those folders, so **new projects appear automatically** when you add a folder that contains an `index.html`
-- No build step required
+- The root `index.html` lists them and **prefers the local copy** when it exists
+- New folders under `projects/` appear automatically (via the GitHub API)
 
-## Adding a new project
+## First-time setup – copy all the HTML files in
 
-1. Create a folder: `projects/my-new-game/`
-2. Put your `index.html` (and any assets) inside it
+1. Go to the **Actions** tab of this repo
+2. Select **Sync HTML Projects**
+3. Click **Run workflow** → **Run workflow**
+4. Wait for it to finish (it downloads every project’s `index.html` from the old repos and commits them here)
+
+After that, every project is fully contained in this repo. You can then archive or delete the old individual repos.
+
+## Adding a brand-new project later
+
+1. Create `projects/my-new-game/`
+2. Put your `index.html` (and any assets) inside
 3. Commit & push
-4. Refresh the live page — the new project shows up
+4. Refresh the collection page — it shows up automatically
 
 ## Live site
 
-Enable GitHub Pages on this repo (Settings → Pages → Deploy from branch `main`, root).
+Enable GitHub Pages:
 
-Then visit: `https://imathumanthatexists.github.io/html-collection/`
+- Settings → Pages → Source: Deploy from branch `main` / root
+
+Then open: https://imathumanthatexists.github.io/html-collection/
 
 ## Included projects
 
-- **iPhone Home Screen** – interactive homescreen designer
-- **Polbie Gacha** – infinite gacha game
-- **Steam Battle Cards** – Steam trading card battle
+- **iPhone Home Screen**
+- **Polbie Gacha**
+- **Steam Battle Cards**
 - **Infinite Ping Pong**
 - **Lava Dome Tag**
